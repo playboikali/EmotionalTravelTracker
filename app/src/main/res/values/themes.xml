@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.EmotionalTravelTracker" parent="Theme.Material3.Light.NoActionBar">
+
+        <!-- Main brand color -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Важно: основните surface цветове да са бели, не Material-generated розови -->
+        <item name="colorSurface">@android:color/white</item>
+        <item name="colorOnSurface">#222222</item>
+
+        <!-- Material 3 container цветове. Точно тези често дават розовия tint. -->
+        <item name="colorSurfaceContainerLowest">@android:color/white</item>
+        <item name="colorSurfaceContainerLow">@android:color/white</item>
+        <item name="colorSurfaceContainer">@android:color/white</item>
+        <item name="colorSurfaceContainerHigh">@android:color/white</item>
+        <item name="colorSurfaceContainerHighest">@android:color/white</item>
+
+        <!-- По-сиви secondary surfaces, chip backgrounds, outlines, hints -->
+        <item name="colorSurfaceVariant">#F7F7F7</item>
+        <item name="colorOnSurfaceVariant">#666666</item>
+        <item name="colorOutline">#DDDDDD</item>
+        <item name="colorOutlineVariant">#E8E8E8</item>
+
+        <!-- Window background -->
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorBackground">@android:color/white</item>
+
+        <!-- BottomSheet default style -->
+        <item name="bottomSheetDialogTheme">@style/AppBottomSheetDialogTheme</item>
+
+        <!-- Ripple да остане Material-like, но не розов тежък background -->
+        <item name="colorControlHighlight">#22000000</item>
+
+    </style>
+
+    <style name="CustomPopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/dropdown_menu_background</item>
+        <item name="android:listPreferredItemHeightSmall">28dp</item>
+    </style>
+
+</resources>

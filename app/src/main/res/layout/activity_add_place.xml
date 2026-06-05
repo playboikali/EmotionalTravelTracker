@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:id="@+id/tv_add_place_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Emotional Place"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_add_place_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Save how this place made you feel."
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainer"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#12000000"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Visit status"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/toggle_visit_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:checkedButton="@id/btn_wishlist"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_visited"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Visited"
+                        android:textAllCaps="false"
+                        android:textColor="#9C27B0"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_check_24"
+                        app:iconTint="#9C27B0"
+                        app:strokeColor="#9C27B0" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_wishlist"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="Wishlist"
+                        android:textAllCaps="false"
+                        android:textColor="#9C27B0"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_bookmark_24"
+                        app:iconTint="#9C27B0"
+                        app:strokeColor="#9C27B0" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainer"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#12000000"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="How did you feel here?"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Choose one emotion for this place."
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:id="@+id/emotion_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="HAPPY">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_happy"
+                                android:contentDescription="Happy emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Happy" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="SAD">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_sad"
+                                android:contentDescription="Sad emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Sad" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="ANGRY">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_angry"
+                                android:contentDescription="Angry emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Angry" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="RELAXED">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_relaxed"
+                                android:contentDescription="Relaxed emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Relaxed" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="EXCITED">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_excited"
+                                android:contentDescription="Excited emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Excited" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            style="@style/EmotionGridItem"
+                            android:tag="STRESSED">
+                            <ImageView
+                                style="@style/EmotionEmojiImage"
+                                android:src="@drawable/emoji_stressed"
+                                android:contentDescription="Stressed emotion" />
+
+                            <TextView
+                                style="@style/EmotionLabelText"
+                                android:text="Stressed" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainer"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#12000000"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layout_notes"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Notes"
+                    app:boxBackgroundMode="outline"
+                    app:boxBackgroundColor="@android:color/white"
+                    app:boxCornerRadiusTopStart="18dp"
+                    app:boxCornerRadiusTopEnd="18dp"
+                    app:boxCornerRadiusBottomStart="18dp"
+                    app:boxCornerRadiusBottomEnd="18dp"
+                    app:boxStrokeColor="#DDDDDD"
+                    app:boxStrokeWidth="1dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:counterEnabled="true"
+                    app:counterMaxLength="250"
+                    app:hintTextColor="#9C27B0">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_notes"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:gravity="top|start"
+                        android:inputType="textMultiLine"
+                        android:maxLength="250"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textColorHint="?attr/colorOnSurfaceVariant" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_pick_image"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:text="Add photos"
+                    android:textAllCaps="false"
+                    android:textColor="#9C27B0"
+                    app:cornerRadius="18dp"
+                    app:icon="@drawable/ic_select_photo_action"
+                    app:iconTint="#9C27B0"
+                    app:strokeColor="#9C27B0"
+                    app:strokeWidth="1dp"
+                    app:backgroundTint="@android:color/white"
+                    app:rippleColor="#22000000" />
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/view_pager_preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_image_preview" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancel"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_weight="1"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="#9C27B0"
+                app:cornerRadius="18dp"
+                app:strokeColor="#9C27B0"
+                app:strokeWidth="1dp"
+                app:backgroundTint="@android:color/white"
+                app:rippleColor="#22000000" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Save"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                app:backgroundTint="#9C27B0"
+                app:cornerRadius="18dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

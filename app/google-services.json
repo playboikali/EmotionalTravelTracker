@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "971848562445",
+    "project_id": "emotionaltraveltracker-669db",
+    "storage_bucket": "emotionaltraveltracker-669db.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:971848562445:android:d50a08d5135aef2e4ea244",
+        "android_client_info": {
+          "package_name": "com.example.emotionaltraveltracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQ524vaKVmD0src3HQWNbpAl70PDGNbPc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
